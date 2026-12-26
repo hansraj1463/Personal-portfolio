@@ -115,7 +115,6 @@ header {
     gap:8px;
 }
 
-/* BUTTONS */
 .btn {
     display:inline-block;
     padding:12px 22px;
@@ -139,7 +138,6 @@ header {
     background:#ea580c;
 }
 
-/* HERO */
 .hero {
     display:flex;
     align-items:center;
@@ -356,7 +354,6 @@ blockquote {
     color:#f97316;
 }
 
-/* FAQ */
 .faq {
     max-width:750px;
     margin:12px auto;
@@ -452,7 +449,6 @@ blockquote {
     color:#c2410c;
 }
 
-/* PROJECT CARDS */
 #projects .grid {
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr));
@@ -476,6 +472,15 @@ blockquote {
 }
 #projects .card p {
     margin-bottom:0;
+}
+#projects a {
+    padding: 2px 4px;
+    color: white;
+    background-color: orangered;
+    border-radius: 6px;
+margin-top: 2px;    
+};
+
 }
 footer {
     text-align:center;
@@ -508,7 +513,6 @@ footer {
     background:#fff;
 }
 
-/* MODAL */
 #modal {
     display:none;
     position:fixed;
@@ -538,7 +542,6 @@ footer {
     font-size:20px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 900px) {
     .nav { display: none; }
     #mobileLinks { display: flex; }
@@ -553,7 +556,6 @@ footer {
     .stats { padding: 40px 4%; }
 }
 
-/* SOCIAL TOGGLE (GitHub, LinkedIn) */
 .social-toggle { position:relative; }
 .social-toggle summary {
     list-style:none;
