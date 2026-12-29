@@ -1,138 +1,153 @@
-function toggleMenu() {
-  document.getElementById("drawer").classList.toggle("open");
-}
 
-function downloadCV() {
-  var link = document.createElement("a");
-  link.href = "data:text/plain,Alex Morgan - Frontend Developer";
-  link.download = "Nitesh_Kumar_CV.pdf";
-  link.click();
-}
+// MOBILE NAVBAR
 
-function showTime() {
-  var now = new Date();
-  document.getElementById("clock").innerHTML = "🕒 " + now.toDateString() + " • " + now.toLocaleTimeString();
-}
-showTime();
-setInterval(showTime, 1000);
-document.getElementById("year").innerHTML = new Date().getFullYear();
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-function startCounter(id, target) {
-  var number = 0;
-  var timer = setInterval(function () {
-    number = number + 1;
-    document.getElementById(id).innerHTML = number;
-    if (number == target) {
-      clearInterval(timer);
-    }
-  }, 50);
-}
-startCounter("count1", 40);
-startCounter("count2", 25);
-startCounter("count3", 4);
+menuBtn.addEventListener("click", () => {
 
-function readMore() {
-  document.getElementById("more").classList.toggle("hidden");
-}
+    navLinks.classList.toggle("active");
 
-function showTab(name) {
-  var tabs = ["edu", "exp", "srv"];
-  for (var i = 0; i < tabs.length; i++) {
-    document.getElementById(tabs[i]).classList.remove("active");
-    document.getElementById(tabs[i] + "Btn").classList.remove("active");
-  }
-  document.getElementById(name).classList.add("active");
-  document.getElementById(name + "Btn").classList.add("active");
-}
+    menuBtn.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
 
-function toggleFaq(button) {
-  button.parentElement.classList.toggle("open");
-}
+});
 
-var reviews = [
-  "The attention to detail and communication was excellent.",
-  "Our new website is fast, clean and easy to use.",
-  "Delivered on time and understood what we needed."
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+
+    });
+
+});
+
+
+// TYPING EFFECT
+
+const typing = document.getElementById("typing");
+
+const words = [
+    "Frontend Developer",
+    "Web Developer",
+    "React Developer",
+    "Creative Coder"
 ];
-var names = ["Daniel Smith", "Priya Sharma", "Rahul Verma"];
-var roles = ["Startup Founder", "Shop Owner", "Marketing Manager"];
-var current = 0;
 
-function showSlide() {
-  document.getElementById("quote").innerHTML = reviews[current];
-  document.getElementById("author").innerHTML = names[current];
-  document.getElementById("role").innerHTML = roles[current];
-}
-function nextSlide() {
-  current = current + 1;
-  if (current == reviews.length) {
-    current = 0;
-  }
-  showSlide();
-}
-function prevSlide() {
-  current = current - 1;
-  if (current < 0) {
-    current = reviews.length - 1;
-  }
-  showSlide();
-}
-showSlide();
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
 
-function validateForm(event) {
-  event.preventDefault(); // page reload hone se rokta hai
+function typeEffect() {
 
-  var name = document.getElementById("name").value.trim();
-  var email = document.getElementById("email").value.trim();
-  var message = document.getElementById("message").value.trim();
-  var valid = true;
+    const currentWord = words[wordIndex];
 
-  document.getElementById("nameError").innerHTML = "";
-  document.getElementById("emailError").innerHTML = "";
-  document.getElementById("messageError").innerHTML = "";
-  document.getElementById("success").innerHTML = "";
-
-  if (name == "") {
-    document.getElementById("nameError").innerHTML = "Please enter your name.";
-    valid = false;
-  }
-  if (!email.includes("@") || !email.includes(".")) {
-    document.getElementById("emailError").innerHTML = "Please enter a valid email.";
-    valid = false;
-  }
-  if (message == "") {
-    document.getElementById("messageError").innerHTML = "Please enter your message.";
-    valid = false;
-  }
-  if (valid) {
-    document.getElementById("success").innerHTML = "Form is valid! (Demo only)";
-    document.getElementById("form").reset();
-  }
-}
-
-function openModal() {
-  document.getElementById("modal").classList.add("open");
-}
-function closeModal() {
-  document.getElementById("modal").classList.remove("open");
-}
-function overlayClick(event) {
-  if (event.target.id == "modal") {
-    closeModal();
-  }
-}
-
-window.onscroll = function () {
-
-  var links = document.querySelectorAll(".nav a");
-  for (var i = 0; i < links.length; i++) {
-    var section = document.querySelector(links[i].getAttribute("href"));
-    var box = section.getBoundingClientRect();
-    if (box.top <= 150 && box.bottom > 150) {
-      for (var j = 0; j < links.length; j++) {
-        links[j].classList.remove("active");
-      }
-      links[i].classList.add("active");
+    if (deleting) {
+        charIndex--;
+    } else {
+        charIndex++;
     }
-  }
-};
+
+    typing.textContent =
+        currentWord.substring(0, charIndex);
+
+    let speed = deleting ? 60 : 110;
+
+    if (!deleting && charIndex === currentWord.length) {
+
+        deleting = true;
+        speed = 1200;
+
+    }
+
+    else if (deleting && charIndex === 0) {
+
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 400;
+
+    }
+
+    setTimeout(typeEffect, speed);
+
+}
+
+typeEffect();
+
+
+// SCROLL ANIMATION
+
+const revealElements = document.querySelectorAll(
+    ".section-heading, .about-grid > div, .skill-card, .project-card, .timeline-item, .contact-left, #contactForm"
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+});
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+
+// CONTACT FORM
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    const receiverEmail = "hansrajkkumawat@gmail.com";
+
+    const subject = encodeURIComponent(
+        "Portfolio Contact - " + name
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    window.location.href =
+        `mailto:${receiverEmail}?subject=${subject}&body=${body}`;
+
+});
+
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
