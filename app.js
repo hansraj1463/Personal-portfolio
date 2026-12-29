@@ -1,5 +1,7 @@
 
-// MOBILE NAVBAR
+/* =========================
+   MOBILE NAVBAR
+========================= */
 
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
@@ -25,7 +27,9 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 });
 
 
-// TYPING EFFECT
+/* =========================
+   TYPING EFFECT
+========================= */
 
 const typing = document.getElementById("typing");
 
@@ -65,7 +69,9 @@ function typeEffect() {
     else if (deleting && charIndex === 0) {
 
         deleting = false;
+
         wordIndex = (wordIndex + 1) % words.length;
+
         speed = 400;
 
     }
@@ -77,14 +83,18 @@ function typeEffect() {
 typeEffect();
 
 
-// SCROLL ANIMATION
+/* =========================
+   SCROLL ANIMATION
+========================= */
 
 const revealElements = document.querySelectorAll(
     ".section-heading, .about-grid > div, .skill-card, .project-card, .timeline-item, .contact-left, #contactForm"
 );
 
 revealElements.forEach(element => {
+
     element.classList.add("reveal");
+
 });
 
 const observer = new IntersectionObserver(entries => {
@@ -106,11 +116,15 @@ const observer = new IntersectionObserver(entries => {
 });
 
 revealElements.forEach(element => {
+
     observer.observe(element);
+
 });
 
 
-// CONTACT FORM
+/* =========================
+   CONTACT FORM
+========================= */
 
 const contactForm = document.getElementById("contactForm");
 
@@ -125,8 +139,11 @@ contactForm.addEventListener("submit", function(e) {
     const message = document.getElementById("message").value.trim();
 
     if (!name || !email || !message) {
+
         alert("Please fill all fields!");
+
         return;
+
     }
 
     const receiverEmail = "hansrajkkumawat@gmail.com";
@@ -147,7 +164,9 @@ contactForm.addEventListener("submit", function(e) {
 });
 
 
-// CURRENT YEAR
+/* =========================
+   CURRENT YEAR
+========================= */
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
